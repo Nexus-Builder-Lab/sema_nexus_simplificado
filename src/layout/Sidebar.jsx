@@ -33,8 +33,13 @@ export default function Sidebar({ id, collapsed, onToggleCollapse, onNavigate })
   return (
     <aside className="nx-sidebar" id={id} aria-label="Menu principal">
       <div className="nx-sidebar-head">
-        <Logo />
+        <Logo subtitulo="Versão simplificada" />
       </div>
+      {!collapsed && (
+        <div className="nx-sidebar-edition">
+          Edição Vercel · Sem Backend / Oracle / IA
+        </div>
+      )}
       <nav aria-label="Módulos">
         {grupos.map(({ group, subtitle, items }) => (
           <div className="nx-nav-group" key={group}>

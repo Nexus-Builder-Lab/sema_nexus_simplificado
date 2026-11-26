@@ -60,11 +60,12 @@ export default function AgenteTriagemCard({ demandaId, decisao, catalogos, onApl
         <div className="d-flex align-items-center gap-2 flex-wrap">
           <Icon name="sparkles" className="text-success" />
           <span className="fw-semibold">Agente de Triagem</span>
+          <span className="badge text-bg-warning">Desativado na versão simplificada</span>
           <span className="small text-body-secondary flex-grow-1">
-            Consulta o relato, demandas semelhantes e o INPE e sugere a classificação.
+            Na versão completa, consulta o relato, demandas semelhantes e o INPE via Ollama/Claude.
           </span>
-          <button type="button" className="btn btn-sm btn-outline-success" onClick={pedir}>
-            Sugerir com o agente
+          <button type="button" className="btn btn-sm btn-outline-secondary" onClick={pedir}>
+            Ver detalhe
           </button>
         </div>
         {erro && (

@@ -86,13 +86,24 @@ describe('SEMA NEXUS — Versão Demonstrativa (persistência local e UI)', () =
       </MemoryRouter>,
     );
 
-    expect(await screen.findByText(/SEMA NEXUS — VERSÃO DEMONSTRATIVA/i)).toBeInTheDocument();
+    expect(await screen.findByText(/VERSÃO SIMPLIFICADA \(DEMONSTRAÇÃO\)/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/ATENÇÃO: ESTA É APENAS UMA VERSÃO SIMPLIFICADA DE DEMONSTRAÇÃO/i),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Ver todas as diferenças da versão completa/i }));
+    expect(
+      await screen.findByText(/Diferenças: Versão Simplificada vs\. Versão Completa/i),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Entendi/i }));
+
     const btnAdmin = await screen.findByRole('button', { name: /Entrar como Administrador/i });
     await user.click(btnAdmin);
 
     await waitFor(() => {
       expect(screen.getAllByRole('link', { name: /Painel do sistema/i }).length).toBeGreaterThanOrEqual(1);
     });
+    expect(screen.getByText(/Visão Geral · Versão Simplificada/i)).toBeInTheDocument();
   });
 
   it('exibe todas as 7 abas do Painel do Sistema e avisos claros na versão demonstrativa', async () => {

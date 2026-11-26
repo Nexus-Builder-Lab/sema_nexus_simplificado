@@ -2387,3 +2387,91 @@ figure.nx-chart-figure {
 .nx-assist-links {
   padding-left: 18px;
 }
+
+// ---------- Versão Simplificada: avisos de diferenças e destaque no login ----------
+.nx-demo-diff-btn {
+  font-size: 11.5px;
+  font-weight: 600;
+  border-color: rgba(133, 77, 14, 0.4);
+  color: #713f12;
+  background: rgba(255, 255, 255, 0.55);
+
+  &:hover {
+    background: #fff;
+    color: #713f12;
+    border-color: #854d0e;
+  }
+}
+
+.nx-sidebar-edition {
+  margin: 0 12px 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(254, 249, 195, 0.12);
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  color: #fef08a;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.nx-login-simplified-callout {
+  background: $nx-amber-50;
+  border: 1px solid #f59e0b;
+  border-left: 4px solid $nx-amber-600;
+  color: #78350f;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 18px;
+}
+
+.nx-diff-context {
+  background: #f8fafc;
+  border: 1px solid $nx-gray-200;
+  border-left: 4px solid $nx-blue-700;
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.nx-diff-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.nx-diff-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.nx-diff-item {
+  border: 1px solid $nx-gray-200;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+}
+
+.nx-diff-box {
+  height: 100%;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.nx-diff-box-demo {
+  background: $nx-amber-50;
+  border: 1px solid #fde68a;
+  color: #78350f;
+}
+
+.nx-diff-box-full {
+  background: $nx-green-50;
+  border: 1px solid #bbf7d0;
+  color: #14532d;
+}

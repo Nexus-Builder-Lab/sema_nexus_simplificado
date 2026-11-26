@@ -59,11 +59,12 @@ export default function AgenteDistribuicaoCard({ demandaId, onAplicar }) {
         <div className="d-flex align-items-center gap-2 flex-wrap">
           <Icon name="sparkles" className="text-success" />
           <span className="fw-semibold">Agente de Distribuição</span>
+          <span className="badge text-bg-warning">Desativado na versão simplificada</span>
           <span className="small text-body-secondary flex-grow-1">
-            Consulta a carga das equipes, as vistorias na região e o histórico da categoria.
+            Na versão completa, analisa carga das equipes e histórico via API Java + Ollama/Claude.
           </span>
-          <button type="button" className="btn btn-sm btn-outline-success" onClick={pedir}>
-            Sugerir com o agente
+          <button type="button" className="btn btn-sm btn-outline-secondary" onClick={pedir}>
+            Ver detalhe
           </button>
         </div>
         {erro && (

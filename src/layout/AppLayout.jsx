@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import AvisoDiferencasContexto from '../components/AvisoDiferencasContexto.jsx';
 import AssistenteGlobalGaveta from './AssistenteGlobalGaveta.jsx';
 import DemoBanner from './DemoBanner.jsx';
 import Sidebar from './Sidebar.jsx';
@@ -103,11 +104,12 @@ export default function AppLayout({ user, onLogout }) {
         />
         <DemoBanner />
         <main id="conteudo" className="nx-view" tabIndex={-1}>
+          <AvisoDiferencasContexto />
           <Outlet />
         </main>
         <footer className="nx-footer">
-          SEMA ALERTA · plataforma demonstrativa com dados fictícios, sem integração com sistemas
-          institucionais.
+          SEMA NEXUS — Versão Simplificada (Vercel) · Persistência local no navegador · Sem conexão
+          com API Java, Oracle 23ai, Docker ou Agentes de IA da versão completa.
         </footer>
       </div>
       <AssistenteGlobalGaveta aberta={assistente} onFechar={fecharAssistente} />

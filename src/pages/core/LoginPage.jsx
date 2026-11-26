@@ -17,6 +17,7 @@ import * as authApi from '../../api/authApi.js';
 import { mensagemDeErro } from '../../api/httpClient.js';
 import { useAuth } from '../../auth/useAuth.js';
 import Logo from '../../components/Logo.jsx';
+import DiferencasVersaoModal from '../../components/DiferencasVersaoModal.jsx';
 import DemoBanner from '../../layout/DemoBanner.jsx';
 import ContornoMT from './ContornoMT.jsx';
 import { validarLogin } from './validarLogin.js';
@@ -75,6 +76,7 @@ export default function LoginPage() {
   const [erroGeral, setErroGeral] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [perfisDemo, setPerfisDemo] = useState([]);
+  const [diferencasAberto, setDiferencasAberto] = useState(false);
 
   // Os cartões de "Modo demonstração" só aparecem quando a API informa `demo: true`.
   useEffect(() => {
@@ -123,11 +125,12 @@ export default function LoginPage() {
         <section className="nx-login-hero" aria-label="Apresentação do SEMA ALERTA">
           <ContornoMT />
           <div className="nx-login-hero-body">
-            <Logo subtitulo="Gestão ambiental · Mato Grosso" />
+            <Logo subtitulo="Versão Simplificada · Mato Grosso" />
             <h1>Plataforma Inteligente de Gestão, Análise e Apoio à Decisão Ambiental</h1>
             <p className="nx-login-lead">
-              Integra dados ambientais, demandas de fiscalização e documentos em um único ambiente
-              demonstrativo de Mato Grosso.
+              <strong>Edição demonstrativa simplificada (Vercel):</strong> preserva o visual e os
+              fluxos principais do SEMA Nexus rodando 100% no navegador, sem API Java, Oracle 23ai
+              ou Agentes de IA ativos.
             </p>
             <ul className="nx-login-pillars list-unstyled">
               {MODULOS.map(({ icone: Icone, nome, texto }) => (
@@ -150,6 +153,34 @@ export default function LoginPage() {
 
         <main className="nx-login-panel">
           <section className="nx-login-card" aria-labelledby="login-titulo">
+            <div className="nx-login-simplified-callout" role="note" aria-label="Aviso de versão simplificada">
+              <div className="d-flex align-items-start gap-2">
+                <TriangleAlert size={18} className="flex-shrink-0 mt-1" aria-hidden="true" />
+                <div>
+                  <strong className="d-block">
+                    ATENÇÃO: ESTA É APENAS UMA VERSÃO SIMPLIFICADA DE DEMONSTRAÇÃO
+                  </strong>
+                  <p className="small mb-2 mt-1">
+                    Esta edição roda 100% no navegador (sem backend Java, sem Oracle 23ai, sem
+                    Docker e com Agentes de IA desativados). Todas as ações são fictícias e salvas
+                    apenas localmente neste navegador.
+                  </p>
+                  <div className="d-flex flex-wrap gap-1 mb-2">
+                    <span className="nx-diff-pill">Sem API Java / Oracle 23ai</span>
+                    <span className="nx-diff-pill">IA Ollama/Claude desativada</span>
+                    <span className="nx-diff-pill">Dados salvos no navegador</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-warning fw-semibold"
+                    onClick={() => setDiferencasAberto(true)}
+                  >
+                    Ver todas as diferenças da versão completa
+                  </button>
+                </div>
+              </div>
+            </div>
+
             <h2 id="login-titulo" className="h4 mb-1">
               Acesso ao sistema
             </h2>
@@ -270,6 +301,7 @@ export default function LoginPage() {
           </section>
         </main>
       </div>
+      <DiferencasVersaoModal show={diferencasAberto} onClose={() => setDiferencasAberto(false)} />
     </div>
   );
 }
